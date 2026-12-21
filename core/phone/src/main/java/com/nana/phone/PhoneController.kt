@@ -23,7 +23,10 @@ class PhoneController(private val context: Context) {
     // Calls
     suspend fun call(number: String): Result<Unit> = withContext(Dispatchers.IO) {
         try {
-            val intent = Intent(Intent.ACTION_CALL).apply {
+            // ACTION_DIAL, not ACTION_CALL: the manifest does not declare CALL_PHONE,
+            // so ACTION_CALL would throw SecurityException (and direct calling
+            // should stay a deliberate, permission-gated choice).
+            val intent = Intent(Intent.ACTION_DIAL).apply {
                 data = Uri.parse("tel:$number")
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
