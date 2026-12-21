@@ -26,9 +26,11 @@ android {
     signingConfigs {
         create("release") {
             storeFile = file(System.getenv("KEYSTORE_PATH") ?: "release.keystore")
-            storePassword = System.getenv("KEYSTORE_PASSWORD") ?: "password"
+            // No fallback passwords: a release build without the env secrets must fail
+            // loudly instead of silently signing with a known/guessable password.
+            storePassword = System.getenv("KEYSTORE_PASSWORD")
             keyAlias = System.getenv("KEY_ALIAS") ?: "release"
-            keyPassword = System.getenv("KEY_PASSWORD") ?: "password"
+            keyPassword = System.getenv("KEY_PASSWORD")
         }
     }
     buildTypes {
